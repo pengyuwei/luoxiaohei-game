@@ -1,0 +1,81 @@
+[gd_scene load_steps=12 format=3 uid="uid://b8d8q8q8q8q8"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/idle.png" id="2_idle"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/defend.png" id="3_defend"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/kick_1.png" id="4_kick1"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/kick_2.png" id="5_kick2"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/punch_1.png" id="6_punch1"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/punch_2.png" id="7_punch2"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/throw.png" id="8_throw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_player"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_idle")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_defend")
+}],
+"loop": true,
+"name": &"defend",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_idle")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_kick1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_kick2")
+}],
+"loop": false,
+"name": &"kick",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_punch1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_punch2")
+}],
+"loop": false,
+"name": &"punch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_throw")
+}],
+"loop": false,
+"name": &"throw",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_player"]
+radius = 40.0
+height = 120.0
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_player")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_player")

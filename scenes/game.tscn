@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://d6d6q6q6q6q6"]
+
+[ext_resource type="Script" uid="uid://bgg3x70x7s8yy" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="Texture2D" uid="uid://cfa6gxb6n8e6o" path="res://assets/art/backgrounds/background.png" id="2_bg"]
+[ext_resource type="PackedScene" uid="uid://b8d8q8q8q8q8" path="res://scenes/player.tscn" id="2_player"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_floor"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_game")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(2, 2)
+texture = ExtResource("2_bg")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(576, 550)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("WorldBoundaryShape2D_floor")
+
+[node name="Player1" parent="." instance=ExtResource("2_player")]
+position = Vector2(200, 450)
+scale = Vector2(0.1, 0.1)
+
+[node name="Player2" parent="." instance=ExtResource("2_player")]
+position = Vector2(952, 450)
+scale = Vector2(0.1, 0.1)
+player_id = 2
